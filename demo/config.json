@@ -1,0 +1,19 @@
+{
+  "restaurant": "Phoenix Restaurant",
+  "currency": "AMD",
+  "serviceChargeRate": 0.1,
+  "tableCount": 10,
+  "languages": [
+    "fa",
+    "en",
+    "hy",
+    "ar",
+    "ru"
+  ],
+  "rtlLanguages": [
+    "fa",
+    "ar"
+  ],
+  "defaultLanguage": "en",
+  "requireTableToken": false
+}
