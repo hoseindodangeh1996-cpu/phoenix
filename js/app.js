@@ -567,14 +567,18 @@
 
   // ---------- Events ----------
 
-  $('lang').addEventListener('change', async (e) => {
-    applyLanguage(e.target.value);
+  // Some mobile browsers fire 'change' only when the picker loses focus, so handle 'input' too.
+  async function onLanguagePick(value) {
+    if (value === state.lang) return;
+    applyLanguage(value);
     try {
       await loadMenu();
     } catch {
       showNotice(t('loadError'));
     }
-  });
+  }
+  $('lang').addEventListener('input', (e) => onLanguagePick(e.target.value));
+  $('lang').addEventListener('change', (e) => onLanguagePick(e.target.value));
   $('nav-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   $('nav-cart').addEventListener('click', () => {
     renderCart();
