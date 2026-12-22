@@ -573,7 +573,8 @@
     applyLanguage(value);
     try {
       await loadMenu();
-    } catch {
+    } catch (err) {
+      console.error('Language switch failed:', err);
       showNotice(t('loadError'));
     }
   }
