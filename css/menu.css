@@ -177,24 +177,25 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- Intro splash (photos, then wordmark; fades out after ~3s) ---------- */
+/* ---------- Intro splash (dark charcoal; food photos, then logo; fades out after ~3s) ---------- */
 .splash {
-  position: fixed; inset: 0; z-index: 100; background: var(--surface);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+  position: fixed; inset: 0; z-index: 100; background: radial-gradient(ellipse at center, #2a2a2a 0%, #141414 70%, #0d0d0d 100%); color: #f3f3f1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
   animation: splashOut 0.6s ease 2.4s forwards;
 }
 .splash-photos { display: flex; gap: 12px; }
 .splash-photos img {
-  width: 72px; height: 72px; border-radius: 18px; object-fit: cover; background: var(--surface-2);
+  width: 72px; height: 72px; border-radius: 18px; object-fit: cover; background: #222;
+  filter: brightness(0.82) contrast(1.05);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.5);
   animation: splashPop 0.6s cubic-bezier(.2,.7,.3,1) both;
 }
 .splash-photos img:nth-child(1) { animation-delay: 0.1s; }
 .splash-photos img:nth-child(2) { animation-delay: 0.25s; }
 .splash-photos img:nth-child(3) { animation-delay: 0.4s; }
 .splash-photos img:nth-child(4) { animation-delay: 0.55s; }
-.splash-logo { text-align: center; animation: splashUp 0.7s ease 1s both; }
-.splash-logo span { display: block; font-size: 32px; font-weight: 400; letter-spacing: 0.34em; padding-inline-start: 0.34em; color: var(--text); }
-.splash-logo small { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 0.5em; padding-inline-start: 0.5em; color: var(--muted); }
+.splash-logo { animation: splashUp 0.7s ease 1s both; }
+.splash-logo img { width: 200px; height: auto; display: block; }
 @keyframes splashPop { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
 @keyframes splashUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes splashOut { 0% { opacity: 1; visibility: visible; } 99% { opacity: 0; } 100% { opacity: 0; visibility: hidden; } }
